@@ -1,96 +1,92 @@
-# Netflix Content Analysis Project
+# Netflix Content Analysis
 
-This project explores the Netflix titles dataset using Python, pandas, seaborn, matplotlib, and Jupyter Notebook. The main goal of the project is to understand the Netflix catalog by looking at content type, genres, countries, release patterns, and text from descriptions.
+I analysed the Netflix titles catalogue dataset. It has 8,807 titles,
+6,131 movies (70%) and 2,676 TV shows (30%). Additions in the data go
+up to September 2021, so this is not the current Netflix catalogue.
 
-## Project Objective
+One important thing in this dataset: genres, countries, directors and
+cast are stored as comma separated text. I split them before counting,
+otherwise genre and country numbers come out wrong. That also means
+genre counts add up to more than 8,807 because one title can have
+more than one genre.
 
-The objective of this project is to perform data analysis on the Netflix titles dataset and answer questions such as:
+## Dashboard pages
 
-- What type of content is more common on Netflix?
-- Which genres appear the most?
-- Which countries contribute the most titles?
-- How has Netflix content changed over time?
-- What patterns can be found in content descriptions?
+![Catalogue Overview](assets/01-catalogue-overview.png)
 
-## Project Files
+![Genres](assets/02-genres.png)
 
-- `notebooks/netflix_content_visualizations.ipynb`
-  Main notebook with the complete analysis and inline charts.
-- `visualize_content.py`
-  Python script version for generating similar visualizations.
-- `netflix_titles.csv/netflix_titles.csv`
-  Dataset used for the project.
-- `assets/`
-  Images used in this README for quick project preview.
+![Countries](assets/03-countries.png)
 
-## Tools Used
+![Ratings and Duration](assets/04-ratings-and-duration.png)
 
-- Python
-- pandas
-- matplotlib
-- seaborn
-- Jupyter Notebook
+![People and Descriptions](assets/05-people-and-descriptions.png)
 
-## Analysis Covered
+## Things I found
 
-- Data cleaning
-- Missing values analysis
-- Univariate analysis
-- Bivariate analysis
-- Time-series analysis
-- Country and genre deep dive
-- Text analysis on descriptions
-- Final observations
+1. Additions peaked around 2019 with about 2,000 titles added that
+   year. 2021 looks lower because the data stops in September.
 
-## Sample Visual Outputs
+2. International Movies (2,752) and Dramas (2,427) are the biggest
+   genre labels. Comedies are third with 1,674.
 
-### Movies vs TV Shows
+3. United States has the most titles with 3,689, then India with
+   1,046 and United Kingdom with 804. In total 127 countries appear
+   after splitting co-productions. About 15% of titles list more
+   than one country. Country is missing for 831 titles.
 
-![Movies vs TV Shows](assets/content_type_overview.png)
+4. India is strong in International Movies, Japan is strong in
+   International TV Shows. The country and genre heatmap on page 3
+   shows this clearly.
 
-### Top Primary Genres
+5. Most content is for adults and teens. TV-MA alone is 3,207 titles.
+   I grouped ratings into Kids, Family/PG, Teen, Adult and Not rated
+   so movies and TV shows can be compared together.
 
-![Top Genres](assets/top_genres.png)
+6. Median movie duration is about 98 minutes. Most TV shows have
+   only 1 season (1,793 of them).
 
-### Titles Added by Year
+7. Median time from release year to being added on Netflix is about
+   1 year, so the catalogue is mostly recent content.
 
-![Titles Added by Year](assets/titles_added_by_year.png)
+8. Rajiv Chilaka has the most director credits with 22 titles.
+   Anupam Kher has the most cast appearances with 43.
 
-## Key Insights
+## Notes on the code
 
-- Movies appear more frequently than TV shows in the dataset.
-- A few countries contribute a large share of the available titles.
-- Drama and international content show up very often in the catalog.
-- Netflix content additions increased strongly in later years.
-- Some titles were added to Netflix long after their original release year.
-- Description text can also be used to identify repeated themes and common keywords.
+- src/data.py loads and cleans the data, splits genres and countries,
+  groups ratings, and extracts movie minutes and TV seasons.
+- A few rows have duration written in the rating column. I treat
+  those ratings as missing.
+- src/dashboard.py makes the five dashboard images in assets/.
+- Summary tables are saved in data/ when the script runs.
+- The old visualize_content.py and notebooks are still in the project
+  for the original exploration.
 
-## Future Improvements
+## Running the code
 
-- Add director and cast analysis
-- Add correlation heatmaps and more advanced comparisons
-- Build an interactive dashboard version of the project
-- Perform deeper NLP analysis on the description column
-- Compare Netflix content trends by region
-
-## How to Run
-
-Open the notebook:
-
-```powershell
-jupyter notebook
+```
+pip install -r requirements.txt
+python scripts/build_dashboard.py
+python -m unittest discover -s tests -v
 ```
 
-Then open:
+## Folder structure
 
-`notebooks/netflix_content_visualizations.ipynb`
-
-To run the Python script directly:
-
-```powershell
-python visualize_content.py
+```
+assets/            dashboard pages
+data/              summary tables made by the script
+netflix_titles.csv/  original dataset folder
+notebooks/         exploration notebooks
+scripts/           build_dashboard.py
+src/               data and dashboard code
+tests/             checks for counts and cleaning
 ```
 
-## Repository Notes
+## Tools used
 
-The notebook file already contains executed outputs, so charts and analysis results can be viewed directly after opening it.
+Python, pandas, matplotlib
+
+Mohammed Ismail Pasha
+GitHub: https://github.com/ISMAILPASHA
+LinkedIn: https://www.linkedin.com/in/ismail-pasha-368722378
